@@ -13,7 +13,7 @@
     <ScrollView>
         <Grid
             Margin="20"
-            ColumnSpacing="200"
+            ColumnSpacing="20"
             RowSpacing="50">
 
             <Grid.ColumnDefinitions>
@@ -63,7 +63,7 @@
                 Grid.Row="2"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
-                Margin="170,0"
+                Margin="0,0"
                 HorizontalAlignment="Center"
                 ElementPrepared="ItemsRepeater_ElementPrepared"
                 ItemsSource="{x:Bind viewModel.PerCoreCPUFrequencySeries, Mode=OneWay}">

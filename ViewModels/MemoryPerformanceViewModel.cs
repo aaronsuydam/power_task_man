@@ -54,12 +54,13 @@ namespace PowerTaskMan.ViewModels
                 while (true)
                 {
                     var mem_stats = this.memoryService.GetAllStats();
-                    this.AvailableMemory.Value = mem_stats.AvailableMemoryMB.ToString();
-                    this.TotalMemory.Value = mem_stats.TotalMemoryMB.ToString();
-                    this.UsedMemoryMB.Value = mem_stats.UsedMemoryMB.ToString();
-                    this.UsedMemoryPercent.Value = mem_stats.UsedMemoryPercent.ToString();
+                    
                     dq.TryEnqueue(() =>
                     {
+                        this.AvailableMemory.Value = mem_stats.AvailableMemoryMB.ToString();
+                        this.TotalMemory.Value = mem_stats.TotalMemoryMB.ToString();
+                        this.UsedMemoryMB.Value = mem_stats.UsedMemoryMB.ToString();
+                        this.UsedMemoryPercent.Value = mem_stats.UsedMemoryPercent.ToString();
                         UpdateMemoryChartData();
                     });
                     Task.Delay(UpdateSpeedMilliseconds).Wait();

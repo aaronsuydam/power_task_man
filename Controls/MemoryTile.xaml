@@ -25,6 +25,9 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock
@@ -33,38 +36,83 @@
                 Style="{StaticResource TitleTextBlockStyle}"
                 Text="Memory" />
 
-            <local:GraphControlWin2D Grid.Row="1"
-                                     Grid.ColumnSpan="2"
-                AxisCustomization="{StaticResource Memory_AxisStyle}"
-                                     DataPointCustomization="{StaticResource Memory_DataPointStyle}"
-                                     LineCustomization="{StaticResource Memory_LineStyle}"
-                                     GridCustomization="{StaticResource MinimalGrid}"
-                                     DataPoints="{x:Bind _memoryVM.MemoryUseChartSeries}"
-                                     MinHeight="150"/>
-
-
-            <StackPanel
+            <local:GraphControlWin2D
+                Grid.Row="1"
                 Grid.ColumnSpan="2"
+                MinHeight="150"
+                AxisCustomization="{StaticResource Memory_AxisStyle}"
+                DataPointCustomization="{StaticResource Memory_DataPointStyle}"
+                DataPoints="{x:Bind _memoryVM.MemoryUseChartSeries, Mode=OneWay}"
+                GridCustomization="{StaticResource Memory_GridStyle}"
+                LineCustomization="{StaticResource Memory_LineStyle}"
+                UseIndexBasedGraphing="True" />
+
+            <StackPanel
                 Grid.Row="2"
-                HorizontalAlignment="Center"
+                Margin="0,10,0,0"
                 Orientation="Horizontal">
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind _memoryVM.UsedMemoryMB.Name, Mode=OneWay}" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-                <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind _memoryVM.UsedMemoryMB.Value, Mode=OneWay}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+
+                <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind _memoryVM.UsedMemoryPercent.Value, Mode=OneWay}" />
+
+                <TextBlock HorizontalTextAlignment="Left" VerticalAlignment="Bottom" Padding="0,0,0,5" Text="{x:Bind _memoryVM.UsedMemoryPercent.Unit, Mode=OneWay}" />
+
             </StackPanel>
-            <StackPanel
-                Grid.Column="1"
-                HorizontalAlignment="Center"
-                Orientation="Vertical">
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind _memoryVM.AvailableMemory.Name, Mode=OneWay}" />
-                <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind _memoryVM.AvailableMemory.Value, Mode=OneWay}" />
-            </StackPanel>
-            <StackPanel
-                Grid.Column="2"
-                HorizontalAlignment="Center"
-                Orientation="Vertical">
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind _memoryVM.TotalMemory.Name, Mode=OneWay}" />
-                <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind _memoryVM.TotalMemory.Value, Mode=OneWay}" />
-            </StackPanel>
+
+            <Grid Grid.Row="3" Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource SmallTitleStyle}"
+                    Text="{x:Bind _memoryVM.UsedMemoryMB.Name, Mode=OneWay}" />
+                <TextBlock
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    Text="{x:Bind sys:String.Format(x:Null, '{0} {1}', _memoryVM.UsedMemoryMB.Value, _memoryVM.UsedMemoryMB.Unit), Mode=OneWay}" />
+            </Grid>
+            <Grid Grid.Row="4" Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource SmallTitleStyle}"
+                    Text="{x:Bind _memoryVM.AvailableMemory.Name, Mode=OneWay}" />
+                <TextBlock
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    Text="{x:Bind sys:String.Format(x:Null, '{0} {1}', _memoryVM.AvailableMemory.Value, _memoryVM.AvailableMemory.Unit), Mode=OneWay}" />
+            </Grid>
+            <Grid Grid.Row="5" Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource SmallTitleStyle}"
+                    Text="{x:Bind _memoryVM.TotalMemory.Name, Mode=OneWay}" />
+                <TextBlock
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    Text="{x:Bind sys:String.Format(x:Null, '{0} {1}', _memoryVM.TotalMemory.Value, _memoryVM.TotalMemory.Unit), Mode=OneWay}" />
+            </Grid>
 
 
         </Grid>

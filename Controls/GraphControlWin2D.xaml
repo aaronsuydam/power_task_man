@@ -24,13 +24,13 @@
         x:Name="GraphControlBorderXamlRef"
         Grid.Row="1"
         Grid.Column="0"
+        Padding="{x:Bind Padding}"
         HorizontalAlignment="Stretch"
         VerticalAlignment="Stretch"
         Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
         BorderBrush="DarkGray"
         BorderThickness="1"
-        CornerRadius="5"
-        Padding="{x:Bind Padding}">
+        CornerRadius="5">
 
         <Grid x:Name="GraphControlMainGrid">
 

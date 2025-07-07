@@ -9,19 +9,37 @@ using PowerTaskMan.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Threading.Tasks;
 using Windows.UI;
 using static System.Collections.Specialized.BitVector32;
 
 namespace PowerTaskMan.Controls
 {    
-public class AxisStyle
+    public class AxisStyle
     {
         public Brush Color { get; set; } = new SolidColorBrush(Colors.Gray);
         public double Margin { get; set; } = 20.0f;
         public bool ShowAxes { get; set; } = true;
         // New property to set a multiplier for gridline calculation
         public double MoreOrLessGridlines { get; set; } = 1;
+
+        public Range<int> YValuesRange { get; set; } = new Range<int>(0, 100);
+
+        public bool UseManualValuesRange { get; set; } = false;
+    }
+
+
+    public class Range<T> where T : INumber<T>
+    {
+        public T Min;
+        public T Max;
+
+        public Range(T min, T max)
+        {
+            this.Min = min;
+            this.Max = max;
+        }
     }
 
     public class DataPointStyle
@@ -138,6 +156,18 @@ public class AxisStyle
             new PropertyMetadata(new LineStyle(), OnGridCustomizationPropertyChanged)
         );
 
+        public static readonly DependencyProperty UseDefaultElevationProperty = DependencyProperty.Register(
+            "UseDefaultElevation",
+            typeof(bool),
+            typeof(GraphControlWin2D),
+            new PropertyMetadata(false));
+
+        public bool UseDefaultElevation
+        {
+            get { return (bool)GetValue(UseDefaultElevationProperty); }
+            set { SetValue(UseDefaultElevationProperty, value); }
+        }
+
         // Member Variables
         private IList<bool> refresh_request_cache = new List<bool>();
         private float xRange;
@@ -156,8 +186,13 @@ public class AxisStyle
         public GraphControlWin2D()
         {
             this.InitializeComponent();
-            GraphControlBorderXamlRef.Translation = new System.Numerics.Vector3(0, 0, 16);
-            GraphControlBorderXamlRef.Shadow = new ThemeShadow();
+
+            if(this.UseDefaultElevation)
+            {
+                GraphControlBorderXamlRef.Translation = new System.Numerics.Vector3(0, 0, 16);
+                GraphControlBorderXamlRef.Shadow = new ThemeShadow();
+            }
+
             //GraphControlBorderXamlRef.Background = _background_brush;
 
             Task.Run(() =>
@@ -376,9 +411,20 @@ public class AxisStyle
             // 1) Raw data bounds
             float rawMinX = DataPoints.Min(p => p.X);
             float rawMaxX = DataPoints.Max(p => p.X);
-            float rawMinY = DataPoints.Min(p => p.Y);
-            float rawMaxY = DataPoints.Max(p => p.Y);
+            float rawMinY;
+            float rawMaxY;
 
+            if (this.AxisCustomization.UseManualValuesRange)
+            {
+                rawMinY = AxisCustomization.YValuesRange.Min;
+                rawMaxY = AxisCustomization.YValuesRange.Max;
+            }
+            else
+            {
+                rawMinY = DataPoints.Min(p => p.Y);
+                rawMaxY = DataPoints.Max(p => p.Y);
+            }
+            
             // 2) Guarantee non-zero span
             if (rawMaxX == rawMinX) rawMaxX = rawMinX + 1;
             if (rawMaxY == rawMinY) rawMaxY = rawMinY + 1;

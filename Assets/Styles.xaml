@@ -25,7 +25,7 @@
         TargetType="TextBlock">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{ThemeResource ControlForegroundColorDefault}" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimary}" />
     </Style>
 
     <SolidColorBrush x:Key="CPUBrush" Color="{StaticResource ColorBlueRaw}" />
@@ -57,14 +57,15 @@
     <!--  Memory Styles  -->
     <controls:AxisStyle
         x:Key="Memory_AxisStyle"
-        Color="{StaticResource MemoryBrush}"
-        Margin="0"/>
+        Margin="8"
+        UseManualValuesRange="True"
+        Color="DarkSlateGray" />
     <controls:DataPointStyle
         x:Key="Memory_DataPointStyle"
         PointColor="{StaticResource MemoryBrush}"
         PointRadius="3"
         ShowLines="True"
-        ShowPoints="True" />
+        ShowPoints="False" />
     <controls:LineStyle
         x:Key="Memory_LineStyle"
         LineColor="{StaticResource MemoryBrush}"
@@ -73,6 +74,8 @@
         x:Key="GridlineStyle"
         LineColor="Gray"
         LineThickness="1" />
+    <controls:GridStyle x:Key="Memory_GridStyle" ShowGridLines="False" />
+
 
     <!--  GPU Styles  -->
     <controls:AxisStyle
