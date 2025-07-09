@@ -1,4 +1,5 @@
 ﻿using Microsoft.Graphics.Canvas;
+using Microsoft.Graphics.Canvas.Geometry;
 using Microsoft.Graphics.Canvas.Text;
 using Microsoft.Graphics.Canvas.UI.Xaml;
 using Microsoft.UI;
@@ -12,7 +13,6 @@ using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using Windows.UI;
-using static System.Collections.Specialized.BitVector32;
 
 namespace PowerTaskMan.Controls
 {    
@@ -28,7 +28,6 @@ namespace PowerTaskMan.Controls
 
         public bool UseManualValuesRange { get; set; } = false;
     }
-
 
     public class Range<T> where T : INumber<T>
     {
@@ -60,6 +59,8 @@ namespace PowerTaskMan.Controls
     {
         public Brush LineColor { get; set; } = new SolidColorBrush(Colors.LightGray);
         public double LineThickness { get; set; } = 1.0f;
+
+        public bool FillGraphArea { get; set; } = false; // If true, fills the area under the line with the line color
     }
 
     public static class DefaultStyles
@@ -176,6 +177,7 @@ namespace PowerTaskMan.Controls
         private float min_y;
         private float max_x;
         private float max_y;
+        private CoordinatePair origin;
         private IList<ICoordinatePair> _dataPoints;
         private IList<ICoordinatePair> scaled_data_points;
         private bool notinit = true;
@@ -277,6 +279,8 @@ namespace PowerTaskMan.Controls
             // Select a drawing strategy based on current settings - this happens once per draw call
             if (this.DataPointCustomization.ShowLines && DataPointCustomization.ShowPoints)
                 return DrawLinesAndPoints;
+            else if (DataPointCustomization.ShowLines && LineCustomization.FillGraphArea && !DataPointCustomization.ShowPoints)
+                return DrawLinesAndFill;
             else if (DataPointCustomization.ShowLines)
                 return DrawLinesOnly;
             else if (DataPointCustomization.ShowPoints)
@@ -286,6 +290,39 @@ namespace PowerTaskMan.Controls
         }
 
         // Specialized drawing methods with no branching in their hot paths
+        private void DrawLinesAndFill(CanvasDrawingSession session,
+                                               IList<ICoordinatePair> coordinates,
+                                               DataPointStyle dp_style,
+                                               LineStyle line_style)
+        {
+
+            var line_brush = Win2DHelpers.XamlBrushToICanvasBrush(session, line_style.LineColor);
+            var path_builder = new CanvasPathBuilder(session);
+            // Draw all lines
+            for (int i = 0; i < coordinates.Count - 1; i++)
+            {
+                var x1 = coordinates[i].X;
+                var y1 = coordinates[i].Y;
+                var x2 = coordinates[i + 1].X;
+                var y2 = coordinates[i + 1].Y;
+                session.DrawLine(x1, y1, x2, y2, line_brush, (float)line_style.LineThickness);
+            }
+
+            var points = coordinates.Select(cp => cp.ToVector2()).ToArray();
+            path_builder.BeginFigure(points.ElementAt(0).X, origin.Y);
+            //session.FillCircle(points.ElementAt(0), 4, Color.FromArgb(200, 255, 255, 255)); // beginning point is white
+            foreach (var point in points)
+            {
+                path_builder.AddLine(point.X, point.Y);
+                //session.FillCircle(point, 4, Color.FromArgb(200, 255, 0, 0)); // ending point is bluegreen
+            }
+            path_builder.AddLine(points[^1].X, origin.Y);
+            //session.FillCircle(new Vector2(points[^1].X, origin.Y), 4, Color.FromArgb(200, 0, 255, 255)); // ending point is bluegreen
+            path_builder.EndFigure(CanvasFigureLoop.Closed);
+            var shape = CanvasGeometry.CreatePath(path_builder);
+            session.FillGeometry(shape, line_brush);
+        }
+
         private static void DrawLinesAndPoints(CanvasDrawingSession session,
                                                IList<ICoordinatePair> coordinates,
                                                DataPointStyle dp_style,
@@ -588,7 +625,7 @@ namespace PowerTaskMan.Controls
             float top = margin;
             float bottom = height - margin;
 
-            CoordinatePair origin = new CoordinatePair { X = left, Y = bottom };
+            origin = new CoordinatePair { X = left, Y = bottom };
             CoordinatePair x_axis_end = new CoordinatePair { X = right, Y = bottom };
             CoordinatePair y_axis_end = new CoordinatePair { X = left, Y = top };
 
@@ -734,7 +771,6 @@ namespace PowerTaskMan.Controls
         /// <param name="height"></param>
         /// <param name="width"></param>
         /// <param name="margin"></param>
-        /// <param name="data_margin"></param>
         /// <returns>xScale, yScale</returns>
         private (float, float) DetermineScalingFactor(float height, float width, float margin)
         {

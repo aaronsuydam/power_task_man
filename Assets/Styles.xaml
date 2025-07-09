@@ -69,7 +69,8 @@
     <controls:LineStyle
         x:Key="Memory_LineStyle"
         LineColor="{StaticResource MemoryBrush}"
-        LineThickness="1" />
+        LineThickness="1"
+        FillGraphArea="True"/>
     <controls:LineStyle
         x:Key="GridlineStyle"
         LineColor="Gray"
