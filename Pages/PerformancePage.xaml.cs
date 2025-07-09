@@ -5,7 +5,7 @@ using PowerTaskMan.ViewModels;
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-namespace power_task_man.Pages
+namespace PowerTaskMan.Pages
 {
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.

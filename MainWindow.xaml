@@ -21,7 +21,7 @@
             <NavigationViewItem
                 Content="Home"
                 Icon="Home"
-                Tag="OverviewPage" />
+                Tag="HomePage" />
             <NavigationViewItem
                 Content="Performance"
                 Icon="Volume"
@@ -30,6 +30,10 @@
                 Content="Processes"
                 Icon="Accept"
                 Tag="ProcessesPage" />
+            <NavigationViewItem
+                Content="Performance Overview"
+                Icon="Accept"
+                Tag="OverviewPage" />
         </NavigationView.MenuItems>
         <Frame x:Name="mainNVContentFrame" />
     </NavigationView>
