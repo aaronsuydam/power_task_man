@@ -1,5 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using dotPerfStat.Types;
+using dotPerfStat;
 using Microsoft.UI.Dispatching;
 using PowerTaskMan.Common;
 using PowerTaskMan.Services;

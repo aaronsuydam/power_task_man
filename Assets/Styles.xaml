@@ -68,9 +68,9 @@
         ShowPoints="False" />
     <controls:LineStyle
         x:Key="Memory_LineStyle"
+        FillGraphArea="True"
         LineColor="{StaticResource MemoryBrush}"
-        LineThickness="1"
-        FillGraphArea="True"/>
+        LineThickness="1" />
     <controls:LineStyle
         x:Key="GridlineStyle"
         LineColor="Gray"
@@ -81,8 +81,10 @@
     <!--  GPU Styles  -->
     <controls:AxisStyle
         x:Key="GPU_AxisStyle"
-        Margin="0"
-        Color="{StaticResource GPUBrush}" />
+        Margin="8"
+        UseManualValuesRange="True"
+        MoreOrLessGridlines="1"
+        Color="DarkSlateGray"/>
     <controls:DataPointStyle
         x:Key="GPU_DataPointStyle"
         PointColor="{StaticResource GPUBrush}"
@@ -92,7 +94,9 @@
     <controls:LineStyle
         x:Key="GPU_LineStyle"
         LineColor="{StaticResource GPUBrush}"
-        LineThickness="1" />
+        LineThickness="3" />
+    <controls:GridStyle x:Name="GPU_GridStyle"
+                        ShowGridLines="False"/>
 
     <!--  A vertical gradient that sweeps through your key metric colors  -->
     <LinearGradientBrush x:Key="PerformancePageBackground" Opacity="1" StartPoint="0,0" EndPoint="0,1">

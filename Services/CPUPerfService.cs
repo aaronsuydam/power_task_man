@@ -3,13 +3,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading;
 using dotPerfStat;
-using dotPerfStat.Types;
-using CommunityToolkit.Mvvm.ComponentModel;
-using PowerTaskMan.Common;
 using System.Linq;
-using Microsoft.Windows.ApplicationModel.WindowsAppRuntime;
 using System.Runtime.InteropServices;
-using Windows.Foundation.Metadata;
 
 namespace PowerTaskMan.Services
 {

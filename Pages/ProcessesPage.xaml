@@ -43,7 +43,7 @@
 
     <Grid>
 
-        <controls:MemoryTile MaxWidth="400" Height="350" />
+        <controls:GPUTile />
 
 
     </Grid>

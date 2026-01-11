@@ -53,7 +53,7 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-    <PackageReference Include="dotPerfStat" Version="0.0.3" />
+    <PackageReference Include="dotPerfStat" Version="0.0.4" />
     <PackageReference Include="LibSystem" Version="0.0.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.5" />
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.3.2" />
@@ -77,6 +77,14 @@
     <None Include="Controls\MetricsTile - Copy.xaml.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="dotPerfStat">
+      <HintPath>..\dotPerfStat\dotPerfStat\bin\Release\net9.0\dotPerfStat.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Controls\GPUTile.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Controls\MemoryTile.xaml">
       <SubType>Designer</SubType>
     </Page>

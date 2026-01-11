@@ -509,6 +509,7 @@ namespace PowerTaskMan.Controls
             var width = (float)sender.ActualWidth;
             var height = (float)sender.ActualHeight;
             var margin = 0.0f;
+
             if (this.AxisCustomization.ShowAxes)
             {
                 margin = (float)this.AxisCustomization.Margin + width_of_y_labels;
@@ -622,7 +623,7 @@ namespace PowerTaskMan.Controls
         {
             float left = margin;
             float right = width - margin;
-            float top = margin;
+            float top = 0;
             float bottom = height - margin;
 
             origin = new CoordinatePair { X = left, Y = bottom };

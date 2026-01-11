@@ -27,8 +27,10 @@ namespace PowerTaskMan
 
             services.AddSingleton<Window, MainWindow>();
             services.AddSingleton<ICPUPerfService, CPUPerfService>();
+            services.AddSingleton<GPUPerfService>();
             services.AddSingleton<CPUPerformanceViewModel>();
             services.AddSingleton<MemoryPerformanceViewModel>();
+            services.AddSingleton<GPUPerformanceViewModel>();
 
             ServiceProvider = services.BuildServiceProvider();
         }

@@ -8,13 +8,30 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Margin="50" ColumnSpacing="5">
+    <Grid
+        MinWidth="800"
+        Margin="50"
+        ColumnSpacing="5">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-        <local:CPUMetricsTile Grid.Column="0" MinWidth="300" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-        <local:MemoryTile Grid.Column="1" MinWidth="300" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <local:CPUMetricsTile
+            Grid.Column="0"
+            MinWidth="300"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top" />
+        <local:MemoryTile
+            Grid.Column="1"
+            MinWidth="300"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top" />
+
+        <local:GPUTile Grid.Row="1" Grid.Column="0" />
     </Grid>
 </Page>

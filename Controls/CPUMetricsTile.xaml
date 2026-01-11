@@ -74,7 +74,7 @@
                     HorizontalAlignment="Center"
                     Orientation="Vertical">
                     <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind _cpuVM.PrimaryMetrics[1].Name, Mode=OneWay}" />
-                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind _cpuVM.PrimaryMetrics[1].Value, Mode=OneWay}" />
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" Text="{x:Bind _cpuVM.PrimaryMetrics[1].Value, Mode=OneWay,}" />
                 </StackPanel>
                 <StackPanel
                     Grid.Column="2"
@@ -147,8 +147,6 @@
                                     Grid.Row="0"
                                     Grid.RowSpan="3"
                                     Grid.Column="1"
-                                    Width="Auto"
-                                    Height="Auto"
                                     Padding="7"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Stretch"

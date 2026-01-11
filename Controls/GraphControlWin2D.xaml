@@ -35,7 +35,7 @@
         <Grid x:Name="GraphControlMainGrid">
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
                 <RowDefinition Height="9*" />
             </Grid.RowDefinitions>
 

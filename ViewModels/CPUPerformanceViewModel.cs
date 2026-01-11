@@ -1,15 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using dotPerfStat.Types;
+using dotPerfStat;
 using Microsoft.UI.Dispatching;
 using PowerTaskMan.Common;
 using PowerTaskMan.Controls;
 using PowerTaskMan.Services;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Runtime.Versioning;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -38,6 +36,7 @@ namespace PowerTaskMan.ViewModels
         };
 
         [ObservableProperty]
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", "MVVMTK0045:Using [ObservableProperty] on fields is not AOT compatible for WinRT", Justification = "<Pending>")]
         List<ICoordinatePair> cpuFrequencyData = new(
             Enumerable.Range(0, 121).Select(_ => new CoordinatePair { X = 0, Y = 0 })
         );
@@ -104,6 +103,7 @@ namespace PowerTaskMan.ViewModels
             cpu_cts.Cancel();
         }
 
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("CommunityToolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", "MVVMTK0034:Direct field reference to [ObservableProperty] backing field", Justification = "<Pending>")]
         void UpdatePrimaryMetrics(u32 new_clock_mhz)
         {
             // Update CPU-wide frequency information
@@ -114,7 +114,7 @@ namespace PowerTaskMan.ViewModels
 
             // Update primary statistics
             PrimaryMetrics[0].Value = cpuPerfService.CurrentUtilization.ToString() + "%";
-            PrimaryMetrics[1].Value = cpuPerfService.CurrentFrequency.ToString() + " MHz";
+            PrimaryMetrics[1].Value = cpuPerfService.CurrentFrequency.ToString("F0") + " MHz";
 
         }
 

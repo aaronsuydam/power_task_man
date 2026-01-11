@@ -3,89 +3,85 @@
     x:Class="PowerTaskMan.Pages.PerformancePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:common="using:PowerTaskMan.Common"
     xmlns:controls="using:PowerTaskMan.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:services="using:PowerTaskMan.Services"
     mc:Ignorable="d">
 
-    <ScrollView>
-        <Grid
-            Margin="20"
-            ColumnSpacing="20"
-            RowSpacing="50">
-
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="2.5*" />
-                <RowDefinition Height="2.5*" />
-            </Grid.RowDefinitions>
-
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="0"
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Background="{StaticResource PerformancePageBackground}">
+            <Grid
+                Margin="24"
                 HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                FontSize="20"
-                Text="Performance" />
+                MaxWidth="1280">
 
-            <!--  Memory Use Chart  -->
-            <controls:GraphControlWin2D
-                Title="Memory Use (%)"
-                Grid.Row="1"
-                Grid.Column="1"
-                AxisCustomization="{x:Bind controls:DefaultStyles.axis}"
-                DataLabel="{x:Bind viewModel.UsedMemoryMBString, Mode=OneWay}"
-                DataPointCustomization="{StaticResource Memory_DataPointStyle}"
-                DataPoints="{x:Bind viewModel.MemoryUseChartSeries, Mode=OneWay}"
-                LineCustomization="{StaticResource Memory_LineStyle}"
-                UseIndexBasedGraphing="True" />
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-            <!--  CPU Frequency Chart  -->
-            <controls:GraphControlWin2D
-                Title="CPU Frequency (MHz)"
-                Grid.Row="1"
-                Grid.Column="0"
-                AxisCustomization="{x:Bind controls:DefaultStyles.axis}"
-                DataLabel="{x:Bind viewModel.CurrentFrequency, Mode=OneWay}"
-                DataPointCustomization="{StaticResource CPU_DataPointStyle}"
-                DataPoints="{x:Bind viewModel.CpuFrequencyChartSeries, Mode=OneWay}"
-                LineCustomization="{StaticResource CPU_LineStyle}"
-                UseIndexBasedGraphing="True" />
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="Col_Left" Width="7*" />
+                    <ColumnDefinition x:Name="Col_Right" Width="5*" />
+                </Grid.ColumnDefinitions>
 
-            <!--  Per-Core Charts  -->
-            <ItemsRepeater
-                Grid.Row="2"
-                Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Margin="0,0"
-                HorizontalAlignment="Center"
-                ElementPrepared="ItemsRepeater_ElementPrepared"
-                ItemsSource="{x:Bind viewModel.PerCoreCPUFrequencySeries, Mode=OneWay}">
-                <ItemsRepeater.Layout>
-                    <UniformGridLayout
-                        MinColumnSpacing="5"
-                        MinItemHeight="250"
-                        MinItemWidth="300"
-                        MinRowSpacing="5" />
-                </ItemsRepeater.Layout>
-                <ItemsRepeater.ItemTemplate>
-                    <DataTemplate x:DataType="common:PerCoreMetric">
-                        <controls:GraphControlWin2D
-                            AxisCustomization="{x:Bind controls:DefaultStyles.axis}"
-                            DataPointCustomization="{StaticResource CPU_DataPointStyle}"
-                            DataPoints="{x:Bind FrequencyData, Mode=OneWay}"
-                            LineCustomization="{StaticResource CPU_LineStyle}"
-                            UseIndexBasedGraphing="True" />
-                    </DataTemplate>
-                </ItemsRepeater.ItemTemplate>
-            </ItemsRepeater>
+                <!-- Header -->
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Spacing="4" Margin="0,0,0,8">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Performance Overview" />
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" Opacity="0.75" Text="Live system metrics for CPU, memory, and GPU" />
+                </StackPanel>
 
+                <!-- Tiles -->
+                <controls:CPUMetricsTile x:Name="CpuTile" Grid.Row="1" Grid.Column="0" Margin="0,8,8,8" />
+                <controls:MemoryTile x:Name="MemoryTileCtrl" Grid.Row="1" Grid.Column="1" Margin="8,8,0,8" />
+                <controls:GPUTile x:Name="GpuTile" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,8,0,8" />
+
+                <!-- Responsive states -->
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="AdaptiveStates">
+                        <VisualState x:Name="Narrow">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="Col_Left.Width" Value="*" />
+                                <Setter Target="Col_Right.Width" Value="0" />
+
+                                <Setter Target="CpuTile.(Grid.Row)" Value="1" />
+                                <Setter Target="CpuTile.(Grid.Column)" Value="0" />
+
+                                <Setter Target="MemoryTileCtrl.(Grid.Row)" Value="2" />
+                                <Setter Target="MemoryTileCtrl.(Grid.Column)" Value="0" />
+
+                                <Setter Target="GpuTile.(Grid.Row)" Value="3" />
+                                <Setter Target="GpuTile.(Grid.Column)" Value="0" />
+                                <Setter Target="GpuTile.(Grid.ColumnSpan)" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Wide">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="900" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="Col_Left.Width" Value="7*" />
+                                <Setter Target="Col_Right.Width" Value="5*" />
+
+                                <Setter Target="CpuTile.(Grid.Row)" Value="1" />
+                                <Setter Target="CpuTile.(Grid.Column)" Value="0" />
+
+                                <Setter Target="MemoryTileCtrl.(Grid.Row)" Value="1" />
+                                <Setter Target="MemoryTileCtrl.(Grid.Column)" Value="1" />
+
+                                <Setter Target="GpuTile.(Grid.Row)" Value="2" />
+                                <Setter Target="GpuTile.(Grid.Column)" Value="0" />
+                                <Setter Target="GpuTile.(Grid.ColumnSpan)" Value="2" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
         </Grid>
-    </ScrollView>
+    </ScrollViewer>
 </Page>

@@ -2,3 +2,6 @@
 
 # CS1591: Missing XML comment for publicly visible type or member
 dotnet_diagnostic.CS1591.severity = suggestion
+
+# MVVMTK0045: Using [ObservableProperty] on fields is not AOT compatible for WinRT
+dotnet_diagnostic.MVVMTK0045.severity = silent
